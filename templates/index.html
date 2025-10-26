@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Voice Note{% endblock %}
+
+{% block content %}
+<div class="upload-section">
+    <h2>Analyze Your Voice Note</h2>
+
+    <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data" id="uploadForm">
+
+        <!-- Audio File Upload -->
+        <div class="form-group">
+            <label for="audio_file">Upload Audio File (Optional)</label>
+            <input type="file" name="audio_file" id="audio_file" accept=".mp3,.mp4,.mpeg,.mpga,.m4a,.wav,.webm">
+            <small>Supported formats: MP3, MP4, MPEG, MPGA, M4A, WAV, WEBM (max 25MB)</small>
+        </div>
+
+        <div class="divider">
+            <span>OR</span>
+        </div>
+
+        <!-- Direct Text Input -->
+        <div class="form-group">
+            <label for="text_input">Paste Text Directly</label>
+            <textarea name="text_input" id="text_input" rows="6" placeholder="Paste your voice note text here..."></textarea>
+        </div>
+
+        <!-- Additional Context -->
+        <div class="form-group">
+            <label for="context">Additional Context (Optional)</label>
+            <textarea name="context" id="context" rows="3" placeholder="Add any additional context or specific questions..."></textarea>
+        </div>
+
+        <!-- Category Selection -->
+        <div class="form-group">
+            <label for="category">Category <span class="required">*</span></label>
+            <select name="category" id="category" required>
+                <option value="">Select a category...</option>
+                <option value="Work">Work</option>
+                <option value="Personal">Personal</option>
+                <option value="Curiosity">Curiosity</option>
+            </select>
+        </div>
+
+        <!-- Role Field (for Work category) -->
+        <div class="form-group" id="roleGroup" style="display: none;">
+            <label for="role">Role (Optional)</label>
+            <input type="text" name="role" id="role" placeholder="e.g., Product Manager, Engineer, Designer...">
+            <small>Analyze from the perspective of this role</small>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Analyze</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    // Show/hide role field based on category selection
+    document.getElementById('category').addEventListener('change', function() {
+        const roleGroup = document.getElementById('roleGroup');
+        if (this.value === 'Work') {
+            roleGroup.style.display = 'block';
+        } else {
+            roleGroup.style.display = 'none';
+        }
+    });
+
+    // Form validation
+    document.getElementById('uploadForm').addEventListener('submit', function(e) {
+        const audioFile = document.getElementById('audio_file').files.length > 0;
+        const textInput = document.getElementById('text_input').value.trim();
+
+        if (!audioFile && !textInput) {
+            e.preventDefault();
+            alert('Please either upload an audio file or paste text directly');
+            return false;
+        }
+    });
+</script>
+{% endblock %}

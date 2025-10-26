@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results{% endblock %}
+
+{% block content %}
+<div class="results-section">
+    <div class="results-header">
+        <h2>Analysis Results</h2>
+        <div class="metadata">
+            <span class="badge category-{{ category.lower() }}">{{ category }}</span>
+            {% if role %}
+            <span class="badge role-badge">Role: {{ role }}</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Transcript Section -->
+    <div class="result-block">
+        <h3>Transcript</h3>
+        <div class="transcript-content">
+            {{ transcript }}
+        </div>
+    </div>
+
+    {% if context %}
+    <!-- Additional Context Section -->
+    <div class="result-block">
+        <h3>Additional Context</h3>
+        <div class="context-content">
+            {{ context }}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Analysis Section -->
+    <div class="result-block analysis-block">
+        <h3>Analysis</h3>
+        <div class="analysis-content">
+            {{ analysis | safe }}
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a href="{{ url_for('index') }}" class="btn-secondary">Analyze Another</a>
+    </div>
+</div>
+{% endblock %}
